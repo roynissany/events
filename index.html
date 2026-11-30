@@ -94,13 +94,15 @@
   .tile {
     position: relative;
     aspect-ratio: 1 / 1;
-    max-height: 40vh;
+    height: auto;
+    min-height: 272px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-start;
     text-align: left;
     padding: clamp(16px, 1.9vw, 28px);
+    padding-top: calc(clamp(14px, 1.8vw, 24px) + 26px);
     text-decoration: none;
     color: var(--ink);
     border: 1px solid var(--border);
@@ -323,7 +325,7 @@
 
   @media (max-width: 1080px) {
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tile { max-height: 30vh; }
+    .tile { aspect-ratio: auto; max-height: none; min-height: 200px; }
     .title { font-size: clamp(26px, 7.2vw, 64px); }
     html[lang="hu"] .title { font-size: clamp(20px, 5.2vw, 50px); }
   }
@@ -335,10 +337,10 @@
       max-height: none;
       min-height: 104px;
       justify-content: center;
-      padding: 18px 20px 16px 22px;
+      padding: 40px 20px 16px 22px;
     }
     .tile .num { top: 13px; left: 22px; }
-    .tile h2 { font-size: 26px; margin-top: 11px; }
+    .tile h2 { font-size: 26px; margin-top: 0; }
     .tile p { margin-top: 6px; font-size: 13px; max-width: none; }
     .tile .go { margin-top: 10px; }
     .title { font-size: 7.4vw; }
